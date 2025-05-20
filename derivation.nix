@@ -18,7 +18,7 @@ in rustPlatform.buildRustPackage {
   buildInputs = optionals hostPlatform.isDarwin [ libiconv ];
 
   src = _arg'src;
-  cargoSha256 = "sha256-3TzTpBmKanPhLAuTTYvWqh7S/1N3MUub0RSSS1BOJ84=";
+  cargoHash = "sha256-9ZXtaSfCf+lY+9A3/TE9v6uf1aHZ/Jcxdgybri4WZrw=";
   inherit buildType;
 
   doCheck = false;
