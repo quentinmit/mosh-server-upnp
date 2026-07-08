@@ -1,7 +1,7 @@
 { rustPlatform
 , nix-gitignore
 , buildType ? "release"
-, hostPlatform
+, stdenv
 , lib
 , libiconv
 , _arg'src ? nix-gitignore.gitignoreSourcePure [ ./.gitignore ''
@@ -15,7 +15,7 @@ in rustPlatform.buildRustPackage {
   pname = cargoToml.package.name;
   version = cargoToml.package.version;
 
-  buildInputs = optionals hostPlatform.isDarwin [ libiconv ];
+  buildInputs = optionals stdenv.hostPlatform.isDarwin [ libiconv ];
 
   src = _arg'src;
   cargoHash = "sha256-9ZXtaSfCf+lY+9A3/TE9v6uf1aHZ/Jcxdgybri4WZrw=";
